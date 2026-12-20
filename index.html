@@ -4,7 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tanning Oil Sunset by The Key Beauty</title>
-<meta name="claude:search" content="A luxury one-page product website for a tanning oil, styled like a high-end fashion house: full-screen video banner with an italic serif headline and underlined call to action, product presentation on a warm grey band, ingredients, how-to-use, FAQ and an order form that sends the order through WhatsApp. Cream, warm grey and mint palette with illustrated beach characters, in English and Arabic.">
+<meta name="description" content="Tanning Oil Sunset by The Key Beauty: carrot seed oil, honey and vitamin E for a glossy, golden glow. Order on WhatsApp, pay on delivery across Qatar.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tanning Oil Sunset by The Key Beauty">
+<meta property="og:description" content="Carrot seed oil, honey and vitamin E for a glossy, golden glow. Order on WhatsApp, pay on delivery across Qatar.">
+<meta property="og:image" content="https://the-key-beauty.vercel.app/art/hero-poster.jpg">
+<meta property="og:url" content="https://the-key-beauty.vercel.app/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
 :root{color-scheme:light;--paper:#FBF8F3;--cream:#F4EEE4;--grey:#BDB6AC;--grey2:#CFC9C0;--tile:#E4DFD7;--ink:#262421;--soft:#5E5850;--mint:#55C297;--deep:#1F7A5A;--coral:#E8505B;--serif:"Cormorant Garamond",Georgia,serif;--mono:"DM Mono",ui-monospace,monospace}
@@ -69,12 +76,6 @@ html[lang=ar] .top nav a{font:400 15px/1 "Tajawal";letter-spacing:0}
 <style>
 .hero{position:relative;height:100svh;min-height:560px;overflow:hidden;color:#fff;display:grid;place-items:end center;text-align:center;background:#2a1d18}
 .hero .fallback{position:absolute;inset:0;background:url(art/hero-poster.jpg) center/cover,linear-gradient(180deg,#5d7f86 0%,#d99a7c 42%,#f2a777 55%,#e3746d 68%,#3f5a5c 69%,#2c4447 100%)}
-.hero .orb{position:absolute;left:50%;top:44%;width:min(34vw,340px);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle,#fff3d6 0%,#ffcf91 45%,rgba(255,170,120,0) 72%);animation:sink 14s ease-in-out infinite alternate}
-@keyframes sink{to{transform:translate(-50%,-38%)}}
-.hero .shim{position:absolute;left:0;right:0;top:69%;bottom:0;background:linear-gradient(180deg,rgba(255,214,170,.35),transparent 40%),repeating-linear-gradient(180deg,rgba(255,225,190,.10) 0 1px,transparent 1px 22px);animation:shim 6s linear infinite}
-@keyframes shim{to{background-position:0 0,0 22px}}
-.hero .palmL{position:absolute;left:-30px;bottom:24%;width:min(26vw,260px);filter:brightness(0);opacity:.35}
-.hero .palmR{position:absolute;right:-20px;bottom:22%;width:min(20vw,200px);filter:brightness(0);opacity:.3;transform:scaleX(-1)}
 .hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.6s}
 .hero video.on{opacity:1}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.32) 0%,transparent 28%,transparent 55%,rgba(0,0,0,.45) 100%)}
@@ -88,7 +89,7 @@ html[lang=ar] .top nav a{font:400 15px/1 "Tajawal";letter-spacing:0}
 <main id="main" tabindex="-1">
 <section class="hero" id="hero">
   <div class="fallback"></div>
-  <video id="vid" class="on" muted loop playsinline autoplay preload="auto" poster="art/hero-poster.jpg" aria-hidden="true"><source src="art/hero.mp4" type="video/mp4"></video>
+  <video id="vid" class="on" muted loop playsinline preload="none" poster="art/hero-poster.jpg" aria-hidden="true"></video>
   <div class="txt">
     <div class="label" style="color:#fff;opacity:.9" data-i="heroLabel">Tanning Oil · Sunset</div>
     <h1 data-i="heroTitle">The golden hour, on your skin</h1>
@@ -141,7 +142,7 @@ html[lang=ar] .btn{letter-spacing:0;font-size:15px}
         <a class="btn wa" href="#" target="_blank" rel="noopener" aria-describedby="nt" data-i="ctaOrder">Order on WhatsApp</a>
       </div>
       <div class="notes"><span class="label" data-i="n1">Pay on delivery</span><span class="label" data-i="n2">Delivery across Qatar</span><span class="label" data-i="n3">Made in Türkiye</span></div>
-      <p class="sample" data-i="sampleNote">Sample price and WhatsApp number for this demo.</p>
+      <p class="sample" data-i="sampleNote" hidden>Sample price and WhatsApp number for this demo.</p>
     </div>
   </div>
 </section>
@@ -163,9 +164,9 @@ html[lang=ar] .btn{letter-spacing:0;font-size:15px}
   <div class="wrap">
     <div class="head rv"><div class="label" data-i="trioLabel">The formula</div><h2 data-i="trioTitle" style="margin-top:12px">Three ingredients, one golden glow</h2></div>
     <div class="tiles">
-      <div class="tile rv"><div class="img"><img src="art/sunbather.png" alt=""></div><h3 data-i="b1t">Carrot oil</h3><p data-i="b1p">Carrot seed oil gives the formula its warm golden colour and a silky feel on skin.</p></div>
-      <div class="tile rv"><div class="img"><img src="art/hatwoman.png" alt="" style="width:34%"></div><h3 data-i="b2t">Honey shine</h3><p data-i="b2p">Honey adds a soft, luminous finish to your skin.</p></div>
-      <div class="tile rv"><div class="img"><img src="art/surfer.png" alt="" style="width:78%"></div><h3 data-i="b3t">Vitamin E</h3><p data-i="b3p">Vitamin E helps keep skin feeling soft and supple.</p></div>
+      <div class="tile rv"><div class="img"><img loading="lazy" src="art/sunbather.png" alt=""></div><h3 data-i="b1t">Carrot oil</h3><p data-i="b1p">Carrot seed oil gives the formula its warm golden colour and a silky feel on skin.</p></div>
+      <div class="tile rv"><div class="img"><img loading="lazy" src="art/hatwoman.png" alt="" style="width:34%"></div><h3 data-i="b2t">Honey shine</h3><p data-i="b2p">Honey adds a soft, luminous finish to your skin.</p></div>
+      <div class="tile rv"><div class="img"><img loading="lazy" src="art/surfer.png" alt="" style="width:78%"></div><h3 data-i="b3t">Vitamin E</h3><p data-i="b3p">Vitamin E helps keep skin feeling soft and supple.</p></div>
     </div>
   </div>
 </section>
@@ -174,7 +175,6 @@ html[lang=ar] .btn{letter-spacing:0;font-size:15px}
 .band{position:relative;min-height:78vh;display:grid;place-items:end center;text-align:center;color:#fff;overflow:hidden;background:linear-gradient(180deg,#f7c8a0 0%,#f2a07f 45%,#e46f72 72%,#b9545d 100%)}
 .band .glide{position:absolute;bottom:18%;width:min(38vw,380px);animation:glide 22s linear infinite}
 @keyframes glide{from{left:-40%}to{left:110%}}
-html[dir=rtl] .band .glide{animation-name:glider}@keyframes glider{from{left:-40%}to{left:110%}}
 .band .ring{position:absolute;top:16%;inset-inline-start:12%;width:min(12vw,120px);animation:float 8s ease-in-out infinite}
 .band .star{position:absolute;top:22%;inset-inline-end:12%;width:min(12vw,120px);animation:float 9s ease-in-out infinite reverse}
 @keyframes float{50%{transform:translateY(-16px) rotate(6deg)}}
@@ -182,8 +182,8 @@ html[dir=rtl] .band .glide{animation-name:glider}@keyframes glider{from{left:-40
 .band h2{font-size:clamp(36px,5.6vw,72px)}
 </style>
 <section class="band">
-  <img class="ring" src="art/ring.png" alt=""><img class="star" src="art/starfish.png" alt="">
-  <img class="glide" src="art/surfer.png" alt="">
+  <img loading="lazy" class="ring" src="art/ring.png" alt=""><img loading="lazy" class="star" src="art/starfish.png" alt="">
+  <img loading="lazy" class="glide" src="art/surfer.png" alt="">
   <div class="txt rv"><h2 data-i="bandTitle">Made for long days by the sea</h2><a class="cta" href="#ritual" data-i="ctaRitual" style="margin-top:22px">Discover the ritual</a></div>
 </section>
 
@@ -272,7 +272,7 @@ input::placeholder{color:#9a9286}
   <div class="wrap">
     <div class="rv"><div class="label" data-i="ordLabel">Order</div><h2 data-i="ordTitle" style="margin:12px 0 18px">Order in a minute</h2>
       <p data-i="ordLead">Choose your quantity, add your name and area, and send the order to us on WhatsApp. We confirm delivery and you pay when it arrives.</p>
-      <img class="girl" src="art/boardgirl.png" alt=""></div>
+      <img loading="lazy" class="girl" src="art/boardgirl.png" alt=""></div>
     <form class="rv" id="orderForm">
       <div class="sum" style="border:0;padding:0"><span class="label" id="qtyL" data-i="qtyLabel">Quantity</span><div class="qty" role="group" aria-labelledby="qtyL"><button type="button" data-q="-1" aria-label="Decrease quantity" data-al="alLess">−</button><output aria-live="polite">1</output><button type="button" data-q="1" aria-label="Increase quantity" data-al="alMore">+</button></div></div>
       <p class="hint" id="dataHint" data-i="dataHint">We only ask for your first name and area. We'll confirm your exact address on WhatsApp. Never share card details.</p>
@@ -317,10 +317,10 @@ footer img{height:54px;filter:brightness(.25)}
 </main>
 <footer>
   <div class="wrap">
-    <div><img src="art/logo.png" alt="The Key Beauty"></div>
+    <div><img src="art/logo.png" alt="The Key Beauty" loading="lazy"></div>
     <div><span class="label" data-i="fc1">Services</span><a class="wa" href="#" target="_blank" rel="noopener" aria-describedby="nt" data-i="fl1">Order on WhatsApp</a><a href="#faq" data-i="fl2">FAQ</a><a href="#order" data-i="fl3">Delivery</a></div>
     <div><span class="label" data-i="fc2">The oil</span><a href="#product" data-i="fl4">Tanning Oil Sunset</a><a href="#ingredients" data-i="fl5">Ingredients</a><a href="#ritual" data-i="fl6">How to use</a></div>
-    <div><span class="label" data-i="fc3">Follow us</span><a href="https://instagram.com" target="_blank" rel="noopener">Instagram<span class="vh" data-i="nt2"> (opens in a new tab)</span></a><a href="https://tiktok.com" target="_blank" rel="noopener">TikTok<span class="vh" data-i="nt3"> (opens in a new tab)</span></a></div>
+    <div hidden><span class="label" data-i="fc3">Follow us</span><a href="https://instagram.com" target="_blank" rel="noopener">Instagram<span class="vh" data-i="nt2"> (opens in a new tab)</span></a><a href="https://tiktok.com" target="_blank" rel="noopener">TikTok<span class="vh" data-i="nt3"> (opens in a new tab)</span></a></div>
   </div>
   <nav class="legal wrap" aria-label="Legal" data-al="alLegal">
     <a class="pl" href="policies.html#privacy" data-i="lg1">Privacy policy</a>
@@ -330,7 +330,7 @@ footer img{height:54px;filter:brightness(.25)}
     <a class="pl" href="policies.html#accessibility" data-i="lg5">Accessibility</a>
     <button type="button" data-cookie-settings data-i="lg6">Cookie settings</button>
   </nav>
-  <p class="biz" data-i="biz">[Legal company name] · CR no. [number] · [Address], Qatar · <a class="pl" href="policies.html#business" style="display:inline;color:inherit">Business details</a></p>
+  <p class="biz" data-i="biz" hidden>[Legal company name] · CR no. [number] · [Address], Qatar · <a class="pl" href="policies.html#business" style="display:inline;color:inherit">Business details</a></p>
   <div class="copy" data-i="foot">© 2026 The Key Beauty</div>
 </footer>
 <a class="fab wa" href="#" target="_blank" rel="noopener" aria-label="Order on WhatsApp" data-al="alOrder" aria-describedby="nt"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg></a>
@@ -402,7 +402,7 @@ function render(){
   $$("[data-al]").forEach(e => e.setAttribute("aria-label", ar && d.al[e.dataset.al] ? d.al[e.dataset.al] : ENAL[e.dataset.al]));
   $("#oArea").placeholder = ar ? T.ar.areaPh : ENPH;
   $(".logo").alt = ar ? "ذا كي بيوتي، العودة إلى الأعلى" : "The Key Beauty, back to top";
-  $("#pp").setAttribute("aria-label", paused ? (ar ? "تشغيل الفيديو والحركة" : "Play video and animations") : (ar ? "إيقاف الفيديو والحركة" : "Pause video and animations"));
+  ppLabel();
   $$("a.pl").forEach(a => { const h = a.getAttribute("href").replace("?lang=ar", ""); a.href = ar ? h.replace("policies.html", "policies.html?lang=ar") : h; });
   const u = new URL(location); ar ? u.searchParams.set("lang", "ar") : u.searchParams.delete("lang"); history.replaceState(null, "", u);
   window.TKBConsent?.relabel();
@@ -448,11 +448,16 @@ addEventListener("scroll", onScroll, { passive: true }); onScroll();
 // Banner video: fades in when it can play; the sunset scene shows until then
 const vid = $("#vid"), pp = $("#pp");
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-function setPaused(p){ paused = p; document.body.classList.toggle("still", p); pp.setAttribute("aria-pressed", p); if (vid.isConnected) p ? vid.pause() : vid.play().catch(() => {}); render(); }
+// The 2.6 MB video only starts loading once the rest of the page is in
+const startVid = () => { if (!vid.isConnected) return; if (!vid.getAttribute("src")) vid.src = "art/hero.mp4"; vid.play().catch(() => {}); };
+function ppLabel(){ const ar = lang === "ar"; pp.setAttribute("aria-label", paused ? (ar ? "تشغيل الفيديو والحركة" : "Play video and animations") : (ar ? "إيقاف الفيديو والحركة" : "Pause video and animations")); }
+function setPaused(p){ paused = p; document.body.classList.toggle("still", p); pp.setAttribute("aria-pressed", p); p ? vid.pause() : startVid(); ppLabel(); }
 vid.addEventListener("canplay", () => { vid.classList.add("on"); if (paused) vid.pause(); });
-vid.querySelector("source").addEventListener("error", () => vid.remove());
+vid.addEventListener("error", () => vid.remove());
 pp.addEventListener("click", () => setPaused(!paused));
-if (reduce) { paused = true; document.body.classList.add("still"); pp.setAttribute("aria-pressed", "true"); vid.pause(); }
+if (reduce) { paused = true; document.body.classList.add("still"); pp.setAttribute("aria-pressed", "true"); }
+const onLoad = () => { if (!paused) startVid(); };
+document.readyState === "complete" ? onLoad() : addEventListener("load", onLoad);
 
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .15 });
 $$(".rv").forEach(el => io.observe(el));
@@ -460,6 +465,5 @@ render();
 }
 </script>
 <script src="consent.js"></script>
-<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
