@@ -439,8 +439,8 @@ addEventListener("scroll", onScroll, { passive: true }); onScroll();
 // Banner video: fades in when it can play; the sunset scene shows until then
 const vid = $("#vid"), pp = $("#pp");
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-// The 2.6 MB video only starts loading once the rest of the page is in
-const startVid = () => { if (!vid.isConnected) return; if (!vid.getAttribute("src")) vid.src = "art/hero.mp4"; vid.play().catch(() => {}); };
+// The video only starts loading once the rest of the page is in; big screens get the sharp 1080p file
+const startVid = () => { if (!vid.isConnected) return; if (!vid.getAttribute("src")) vid.src = matchMedia("(min-width: 1024px)").matches ? "art/hero-1080.mp4" : "art/hero.mp4"; vid.play().catch(() => {}); };
 function ppLabel(){ const ar = lang === "ar"; pp.setAttribute("aria-label", paused ? (ar ? "تشغيل الفيديو والحركة" : "Play video and animations") : (ar ? "إيقاف الفيديو والحركة" : "Pause video and animations")); }
 function setPaused(p){ paused = p; document.body.classList.toggle("still", p); pp.setAttribute("aria-pressed", p); p ? vid.pause() : startVid(); ppLabel(); }
 vid.addEventListener("canplay", () => { vid.classList.add("on"); if (paused) vid.pause(); });
