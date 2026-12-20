@@ -153,37 +153,33 @@ html[lang=ar] .btn{letter-spacing:0;font-size:15px}
 .trio .head p{color:var(--soft);margin-top:14px}
 .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 .tile{text-align:center}
-.tile .img{background:var(--cream);aspect-ratio:4/5;display:grid;place-items:center;overflow:hidden;margin-bottom:22px}
-.tile .img img{width:58%;transition:transform 1.4s ease}
+.tile .img{background:var(--tile);aspect-ratio:4/5;overflow:hidden;margin-bottom:22px}
+.tile .img img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.4s ease}
 .tile:hover .img img{transform:scale(1.06)}
 .tile h3{font-size:28px;font-style:italic;margin-bottom:8px}
 .tile p{color:var(--soft);max-width:22em;margin:0 auto;font-size:16px}
-@media(max-width:860px){.tiles{grid-template-columns:minmax(0,1fr);gap:48px}.tile .img{aspect-ratio:4/3}.tile .img img{width:40%}}
+@media(max-width:860px){.tiles{grid-template-columns:minmax(0,1fr);gap:48px}.tile .img{aspect-ratio:4/3}}
 </style>
 <section class="trio" id="benefits">
   <div class="wrap">
     <div class="head rv"><div class="label" data-i="trioLabel">The formula</div><h2 data-i="trioTitle" style="margin-top:12px">Three ingredients, one golden glow</h2></div>
     <div class="tiles">
-      <div class="tile rv"><div class="img"><img loading="lazy" src="art/sunbather.png" alt=""></div><h3 data-i="b1t">Carrot oil</h3><p data-i="b1p">Carrot seed oil gives the formula its warm golden colour and a silky feel on skin.</p></div>
-      <div class="tile rv"><div class="img"><img loading="lazy" src="art/hatwoman.png" alt="" style="width:34%"></div><h3 data-i="b2t">Honey shine</h3><p data-i="b2p">Honey adds a soft, luminous finish to your skin.</p></div>
-      <div class="tile rv"><div class="img"><img loading="lazy" src="art/surfer.png" alt="" style="width:78%"></div><h3 data-i="b3t">Vitamin E</h3><p data-i="b3p">Vitamin E helps keep skin feeling soft and supple.</p></div>
+      <div class="tile rv"><div class="img"><img loading="lazy" src="art/ing-carrot.jpg" alt=""></div><h3 data-i="b1t">Carrot oil</h3><p data-i="b1p">Carrot seed oil gives the formula its warm golden colour and a silky feel on skin.</p></div>
+      <div class="tile rv"><div class="img"><img loading="lazy" src="art/ing-honey.jpg" alt=""></div><h3 data-i="b2t">Honey shine</h3><p data-i="b2p">Honey adds a soft, luminous finish to your skin.</p></div>
+      <div class="tile rv"><div class="img"><img loading="lazy" src="art/ing-vitamin-e.jpg" alt=""></div><h3 data-i="b3t">Vitamin E</h3><p data-i="b3p">Vitamin E helps keep skin feeling soft and supple.</p></div>
     </div>
   </div>
 </section>
 
 <style>
-.band{position:relative;min-height:78vh;display:grid;place-items:end center;text-align:center;color:#fff;overflow:hidden;background:linear-gradient(180deg,#f7c8a0 0%,#f2a07f 45%,#e46f72 72%,#b9545d 100%)}
-.band .glide{position:absolute;bottom:18%;width:min(38vw,380px);animation:glide 22s linear infinite}
-@keyframes glide{from{left:-40%}to{left:110%}}
-.band .ring{position:absolute;top:16%;inset-inline-start:12%;width:min(12vw,120px);animation:float 8s ease-in-out infinite}
-.band .star{position:absolute;top:22%;inset-inline-end:12%;width:min(12vw,120px);animation:float 9s ease-in-out infinite reverse}
-@keyframes float{50%{transform:translateY(-16px) rotate(6deg)}}
-.band .txt{position:relative;padding:0 24px 12vh}
+.band{position:relative;min-height:78vh;display:grid;place-items:end center;text-align:center;color:#fff;overflow:hidden;background:#3a2418}
+.band .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.band::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.15) 0%,transparent 35%,transparent 50%,rgba(0,0,0,.5) 100%)}
+.band .txt{z-index:2;position:relative;padding:0 24px 12vh}
 .band h2{font-size:clamp(36px,5.6vw,72px)}
 </style>
 <section class="band">
-  <img loading="lazy" class="ring" src="art/ring.png" alt=""><img loading="lazy" class="star" src="art/starfish.png" alt="">
-  <img loading="lazy" class="glide" src="art/surfer.png" alt="">
+  <img loading="lazy" class="bg" src="art/band-sunset.jpg" alt="">
   <div class="txt rv"><h2 data-i="bandTitle">Made for long days by the sea</h2><a class="cta" href="#ritual" data-i="ctaRitual" style="margin-top:22px">Discover the ritual</a></div>
 </section>
 
@@ -249,7 +245,7 @@ details p{margin:0 0 22px;color:var(--soft)}
 .order .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center}
 .order .label{color:#b8b0a4}
 .order p{color:#cfc7bb;max-width:28em}
-.order .girl{width:130px;margin-top:30px;opacity:.95}
+.order .shot{display:block;width:100%;max-width:440px;aspect-ratio:1;object-fit:cover;margin-top:34px}
 form{display:grid;gap:22px}
 label{display:grid;gap:6px}
 input{font:300 17px "Josefin Sans",sans-serif;min-height:48px;padding:0 2px;border:0;border-bottom:1px solid #8c857a;background:transparent;color:#fff}
@@ -266,13 +262,13 @@ input::placeholder{color:#9a9286}
 .consent a{color:#fff}
 .err{color:#FFB3B8;font-size:14px;min-height:1.2em;margin:-12px 0 0}
 .order .btn:hover{background:var(--mint);color:var(--ink)}
-@media(max-width:860px){.order .wrap{grid-template-columns:minmax(0,1fr)}.order .girl{display:none}}
+@media(max-width:860px){.order .wrap{grid-template-columns:minmax(0,1fr)}.order .shot{display:none}}
 </style>
 <section class="order" id="order">
   <div class="wrap">
     <div class="rv"><div class="label" data-i="ordLabel">Order</div><h2 data-i="ordTitle" style="margin:12px 0 18px">Order in a minute</h2>
       <p data-i="ordLead">Choose your quantity, add your name and area, and send the order to us on WhatsApp. We confirm delivery and you pay when it arrives.</p>
-      <img loading="lazy" class="girl" src="art/boardgirl.png" alt=""></div>
+      <img loading="lazy" class="shot" src="art/bottle-sand.jpg" alt=""></div>
     <form class="rv" id="orderForm">
       <div class="sum" style="border:0;padding:0"><span class="label" id="qtyL" data-i="qtyLabel">Quantity</span><div class="qty" role="group" aria-labelledby="qtyL"><button type="button" data-q="-1" aria-label="Decrease quantity" data-al="alLess">−</button><output aria-live="polite">1</output><button type="button" data-q="1" aria-label="Increase quantity" data-al="alMore">+</button></div></div>
       <p class="hint" id="dataHint" data-i="dataHint">We only ask for your first name and area. We'll confirm your exact address on WhatsApp. Never share card details.</p>
