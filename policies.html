@@ -43,8 +43,13 @@ th{font-weight:600}
 .fill{background:#FFE9A8;padding:0 4px}
 .note{background:var(--cream);padding:16px 18px;font-size:15px}
 .cookie-btn{font:inherit;color:var(--deep);text-decoration:underline;background:none;border:0;padding:0;cursor:pointer}
-footer{background:var(--grey);padding:28px 24px;text-align:center;font-size:14px}
-footer a{color:var(--ink)}
+footer{background:var(--grey);border-top:1px solid #a9a297;padding:48px 24px 40px;font-size:15px}
+.fwrap{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:30px}
+footer .label{color:var(--ink);display:block;margin-bottom:14px}
+footer a,footer button{color:#3d3933;text-decoration:none;display:block;padding:4px 0;font:inherit;background:none;border:0;cursor:pointer;text-align:start}
+footer a:hover,footer button:hover{text-decoration:underline}
+footer img{height:54px;filter:brightness(.25)}
+footer .copy{text-align:center;font-size:13px;color:#3d3933;margin-top:40px}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -301,8 +306,13 @@ footer a{color:var(--ink)}
 </main>
 
 <footer>
-  <span data-l="en">© 2026 The Key Beauty · <a href="index.html">Shop</a> · <button type="button" class="cookie-btn" data-cookie-settings style="color:inherit">Cookie settings</button></span>
-  <span data-l="ar" hidden>© ٢٠٢٦ ذا كي بيوتي · <a href="index.html?lang=ar">المتجر</a> · <button type="button" class="cookie-btn" data-cookie-settings style="color:inherit">إعدادات ملفات تعريف الارتباط</button></span>
+  <div class="fwrap">
+    <div><a class="shop" href="index.html" id="footLogo"><img src="art/logo.png" alt="The Key Beauty, home page" loading="lazy"></a></div>
+    <div><span class="label"><span data-l="en">Services</span><span data-l="ar" hidden>الخدمات</span></span><a class="shop" href="index.html#order"><span data-l="en">Order on WhatsApp</span><span data-l="ar" hidden>اطلب عبر واتساب</span></a><a class="shop" href="index.html#faq"><span data-l="en">FAQ</span><span data-l="ar" hidden>أسئلة شائعة</span></a><a class="shop" href="index.html#order"><span data-l="en">Delivery</span><span data-l="ar" hidden>التوصيل</span></a></div>
+    <div><span class="label"><span data-l="en">The oil</span><span data-l="ar" hidden>الزيت</span></span><a class="shop" href="index.html#product"><span data-l="en">Tanning Oil Sunset</span><span data-l="ar" hidden>زيت التسمير صن ست</span></a><a class="shop" href="index.html#ingredients"><span data-l="en">Ingredients</span><span data-l="ar" hidden>المكونات</span></a><a class="shop" href="index.html#ritual"><span data-l="en">How to use</span><span data-l="ar" hidden>طريقة الاستخدام</span></a></div>
+    <nav aria-label="Policies" id="footNav"><span class="label"><span data-l="en">Policies</span><span data-l="ar" hidden>السياسات</span></span><a href="#privacy"><span data-l="en">Privacy policy</span><span data-l="ar" hidden>سياسة الخصوصية</span></a><a href="#terms"><span data-l="en">Terms &amp; conditions</span><span data-l="ar" hidden>الشروط والأحكام</span></a><a href="#cookies"><span data-l="en">Cookie policy</span><span data-l="ar" hidden>سياسة ملفات تعريف الارتباط</span></a><a href="#refunds"><span data-l="en">Refunds &amp; returns</span><span data-l="ar" hidden>الاسترجاع والإرجاع</span></a><a href="#accessibility"><span data-l="en">Accessibility</span><span data-l="ar" hidden>إمكانية الوصول</span></a><button type="button" data-cookie-settings><span data-l="en">Cookie settings</span><span data-l="ar" hidden>إعدادات ملفات تعريف الارتباط</span></button></nav>
+  </div>
+  <div class="copy"><span data-l="en">© 2026 The Key Beauty</span><span data-l="ar" hidden>© ٢٠٢٦ ذا كي بيوتي</span></div>
 </footer>
 
 <script>
@@ -321,6 +331,9 @@ footer a{color:var(--ink)}
     document.querySelector(".toc").setAttribute("aria-label", ar ? "السياسات" : "Policies");
     document.querySelector("#logoLink img").alt = ar ? "ذا كي بيوتي، الصفحة الرئيسية" : "The Key Beauty, home page";
     ["backLink","logoLink"].forEach(i => document.getElementById(i).href = ar ? "index.html?lang=ar" : "index.html");
+    document.querySelectorAll("a.shop").forEach(a => a.href = (ar ? "index.html?lang=ar" : "index.html") + a.hash);
+    document.getElementById("footNav").setAttribute("aria-label", ar ? "السياسات" : "Policies");
+    document.querySelector("#footLogo img").alt = ar ? "ذا كي بيوتي، الصفحة الرئيسية" : "The Key Beauty, home page";
     const u = new URL(location); ar ? u.searchParams.set("lang","ar") : u.searchParams.delete("lang"); history.replaceState(null, "", u);
     window.TKBConsent?.relabel();
   }

@@ -294,16 +294,14 @@ input::placeholder{color:#9a9286}
 .trust .label{color:var(--ink);display:block;margin-bottom:8px}
 .trust p{margin:0;font-size:15px;color:#3d3933}
 footer{background:var(--grey);border-top:1px solid #a9a297;padding:48px 0 110px;font-size:15px}
-footer .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px}
+footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:30px}
 footer .label{color:var(--ink);display:block;margin-bottom:14px}
-footer a{color:#3d3933;text-decoration:none;display:block;padding:4px 0}
-footer a:hover{text-decoration:underline}
+footer a,footer button{color:#3d3933;text-decoration:none;display:block;padding:4px 0;font:inherit;background:none;border:0;cursor:pointer;text-align:start}
+footer a:hover,footer button:hover{text-decoration:underline}
 footer img{height:54px;filter:brightness(.25)}
-.legal{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 22px;margin-top:36px;padding-top:24px;border-top:1px solid #a9a297}
-.legal a,.legal button{display:inline-block;padding:8px 0;color:#262421;font:inherit;font-size:14px;background:none;border:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .biz{text-align:center;font-size:13px;color:#3d3933;margin-top:14px}
 .copy{text-align:center;font-size:13px;color:#3d3933;margin-top:40px}
-@media(max-width:760px){.trust .wrap,footer .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.trust .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .fab{position:fixed;bottom:20px;inset-inline-end:20px;z-index:40;width:56px;height:56px;border-radius:50%;background:#0F7A40;color:#fff;display:grid;place-items:center;box-shadow:0 10px 24px rgba(0,0,0,.2)}
 </style>
 <section class="trust">
@@ -320,16 +318,9 @@ footer img{height:54px;filter:brightness(.25)}
     <div><img src="art/logo.png" alt="The Key Beauty" loading="lazy"></div>
     <div><span class="label" data-i="fc1">Services</span><a class="wa" href="#" target="_blank" rel="noopener" aria-describedby="nt" data-i="fl1">Order on WhatsApp</a><a href="#faq" data-i="fl2">FAQ</a><a href="#order" data-i="fl3">Delivery</a></div>
     <div><span class="label" data-i="fc2">The oil</span><a href="#product" data-i="fl4">Tanning Oil Sunset</a><a href="#ingredients" data-i="fl5">Ingredients</a><a href="#ritual" data-i="fl6">How to use</a></div>
+    <nav aria-label="Policies" data-al="alLegal"><span class="label" data-i="fc4">Policies</span><a class="pl" href="policies.html#privacy" data-i="lg1">Privacy policy</a><a class="pl" href="policies.html#terms" data-i="lg2">Terms &amp; conditions</a><a class="pl" href="policies.html#cookies" data-i="lg3">Cookie policy</a><a class="pl" href="policies.html#refunds" data-i="lg4">Refunds &amp; returns</a><a class="pl" href="policies.html#accessibility" data-i="lg5">Accessibility</a><button type="button" data-cookie-settings data-i="lg6">Cookie settings</button></nav>
     <div hidden><span class="label" data-i="fc3">Follow us</span><a href="https://instagram.com" target="_blank" rel="noopener">Instagram<span class="vh" data-i="nt2"> (opens in a new tab)</span></a><a href="https://tiktok.com" target="_blank" rel="noopener">TikTok<span class="vh" data-i="nt3"> (opens in a new tab)</span></a></div>
   </div>
-  <nav class="legal wrap" aria-label="Legal" data-al="alLegal">
-    <a class="pl" href="policies.html#privacy" data-i="lg1">Privacy policy</a>
-    <a class="pl" href="policies.html#terms" data-i="lg2">Terms &amp; conditions</a>
-    <a class="pl" href="policies.html#cookies" data-i="lg3">Cookie policy</a>
-    <a class="pl" href="policies.html#refunds" data-i="lg4">Refunds &amp; returns</a>
-    <a class="pl" href="policies.html#accessibility" data-i="lg5">Accessibility</a>
-    <button type="button" data-cookie-settings data-i="lg6">Cookie settings</button>
-  </nav>
   <p class="biz" data-i="biz" hidden>[Legal company name] · CR no. [number] · [Address], Qatar · <a class="pl" href="policies.html#business" style="display:inline;color:inherit">Business details</a></p>
   <div class="copy" data-i="foot">© 2026 The Key Beauty</div>
 </footer>
@@ -371,7 +362,7 @@ const T = {
   ordLead:"اختر الكمية وأضف اسمك ومنطقتك وأرسل الطلب إلينا عبر واتساب. نؤكد موعد التوصيل وتدفع عند الاستلام.",
   qtyLabel:"الكمية",nameLabel:"الاسم الأول (اختياري)",areaLabel:"المنطقة في قطر (اختياري)",dataHint:"نطلب فقط اسمك الأول ومنطقتك، ونؤكد العنوان الكامل عبر واتساب. لا تشارك بيانات بطاقتك أبداً.",consent:"أوافق على إرسال اسمي ومنطقتي وطلبي إلى ذا كي بيوتي عبر واتساب لتنفيذ طلبي، كما هو موضّح في <a href=\"policies.html?lang=ar#privacy\">سياسة الخصوصية</a>، وأقبل <a href=\"policies.html?lang=ar#terms\">الشروط</a>.",totalLabel:"المجموع",sendWa:"أرسل الطلب عبر واتساب",
   t1:"الطلب عبر واتساب",t1s:"نرد خلال ساعات العمل",t2:"التوصيل",t2s:"في جميع أنحاء قطر",t3:"الدفع عند الاستلام",t3s:"نقداً أو بالبطاقة عند الباب",t4:"صُنع في تركيا",t4s:"إنتاج L'ACTONE",
-  fc1:"الخدمات",fl1:"اطلب عبر واتساب",fl2:"أسئلة شائعة",fl3:"التوصيل",fc2:"الزيت",fl4:"زيت التسمير صن ست",fl5:"المكونات",fl6:"طريقة الاستخدام",fc3:"تابعنا",
+  fc1:"الخدمات",fl1:"اطلب عبر واتساب",fl2:"أسئلة شائعة",fl3:"التوصيل",fc2:"الزيت",fl4:"زيت التسمير صن ست",fl5:"المكونات",fl6:"طريقة الاستخدام",fc3:"تابعنا",fc4:"السياسات",
   foot:"© ٢٠٢٦ ذا كي بيوتي",nt2:" (يفتح في نافذة جديدة)",nt3:" (يفتح في نافذة جديدة)",lg1:"سياسة الخصوصية",lg2:"الشروط والأحكام",lg3:"سياسة ملفات تعريف الارتباط",lg4:"الاسترجاع والإرجاع",lg5:"إمكانية الوصول",lg6:"إعدادات ملفات تعريف الارتباط",biz:"[الاسم القانوني للشركة] · سجل تجاري رقم [الرقم] · [العنوان]، قطر · <a class=\"pl\" href=\"policies.html#business\" style=\"display:inline;color:inherit\">بيانات النشاط</a>",areaPh:"اللؤلؤة، الوكرة…",
   faq:[["كيف أطلب؟","اضغط على أي زر «اطلب عبر واتساب». رسالة الطلب جاهزة، فقط اضغط إرسال وسنؤكد موعد التوصيل."],
    ["كيف أدفع؟","الدفع عند الاستلام، نقداً أو بالبطاقة. لا يوجد دفع إلكتروني."],
@@ -379,7 +370,7 @@ const T = {
    ["لماذا يجب رجّ العبوة؟","تحتوي التركيبة على طبقة زيت وطبقة ماء، والرج يمزجهما ليكون كل استخدام متجانساً."],
    ["كم يدوم بعد الفتح؟","يُستخدم خلال ٢٤ شهراً من الفتح."],
    ["هل يحميني من الشمس؟","لا. زيت التسمير صن ست لا يحتوي على واقٍ من الشمس (بدون SPF) ولا يحمي من حروق الشمس. قلّل وقت التعرّض للشمس، وتجنّب شمس الظهيرة، واستخدم واقياً إذا كانت بشرتك تحترق بسهولة."]],
-  al:{alOrder:"اطلب عبر واتساب",alQty:"الكمية",alLess:"إنقاص الكمية",alMore:"زيادة الكمية",alLegal:"روابط قانونية"},
+  al:{alOrder:"اطلب عبر واتساب",alQty:"الكمية",alLess:"إنقاص الكمية",alMore:"زيادة الكمية",alLegal:"السياسات"},
   msg:(q,n,a,t)=>`مرحباً ذا كي بيوتي! أرغب بطلب:\n• زيت التسمير صن ست ٢٠٠ مل × ${q}\nالمجموع: ${t}${n?`\nالاسم: ${n}`:""}${a?`\nالمنطقة: ${a}`:""}`}
 };
 
